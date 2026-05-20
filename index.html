@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aston Martin</title>
+
+  <!--Favicon-->
+  <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+  
+    :root {
+      --am-black: #0a0a0a;
+      --am-gold: #c9a03d;
+      --am-gold-dark: #b58b2d;
+      --am-gray: #e0e0e0;
+      --am-dark-bg: #111111;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--am-black);
+      color: var(--am-gray);
+      scroll-behavior: smooth;
+    }
+    
+    h1, h2, h3, h4, .logo-font, .gold-text {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 1px;
+    }
+    
+    /* Custom Gold Color Utilities */
+    .gold {
+      color: var(--am-gold) !important;
+    }
+    .bg-gold {
+      background-color: var(--am-gold) !important;
+    }
+    .border-gold {
+      border-color: var(--am-gold) !important;
+    }
+    
+    /* ---------- CUSTOM BUTTONS (Overriding Bootstrap) ---------- */
+    .btn-gold {
+      background-color: var(--am-gold);
+      color: #0a0a0a;
+      border: none;
+      font-weight: 600;
+      padding: 12px 32px;
+      border-radius: 0;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+    }
+    .btn-gold:hover {
+      background-color: var(--am-gold-dark);
+      color: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(201, 160, 61, 0.2);
+    }
+    .btn-outline-gold {
+      border: 1.5px solid var(--am-gold);
+      background: transparent;
+      color: var(--am-gold);
+      border-radius: 0;
+      padding: 10px 28px;
+      font-weight: 500;
+      transition: 0.3s;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      
+    }
+    .btn-outline-gold:hover {
+      background: var(--am-gold);
+      color: #0a0a0a;
+      transform: translateY(-2px);
+    }
+    
+    /* ---------- CUSTOM NAVBAR (Bootstrap override) ---------- */
+    .navbar {
+      background-color: rgba(10, 10, 10, 0.96) !important;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 160, 61, 0.3);
+      padding: 1rem 0;
+      transition: all 0.3s;
+    }
+    .navbar-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--am-gold) !important;
+    }
+    .nav-link {
+      color: #ddd !important;
+      font-weight: 500;
+      margin: 0 8px;
+      letter-spacing: 1px;
+      transition: 0.3s;
+      position: relative;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--am-gold) !important;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--am-gold);
+      transition: width 0.3s;
+    }
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+    
+    /* ---------- HERO SECTION ---------- */
+    .hero-section {
+      background: linear-gradient(135deg, #000000 40%, #14100a 100%);
+      padding: 160px 0 100px;
+      border-bottom: 2px solid rgba(201, 160, 61, 0.2);
+    }
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      border-left: 3px solid var(--am-gold);
+      padding-left: 20px;
+      color: #ccc;
+    }
+    .gold-badge {
+      background: rgba(201, 160, 61, 0.2);
+      color: var(--am-gold);
+      padding: 5px 14px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    .hero-image-shadow {
+      box-shadow: 25px 25px 0 rgba(201, 160, 61, 0.15);
+      transition: 0.4s;
+      border-radius: 4px;
+    }
+    .hero-image-shadow:hover {
+      transform: scale(1.01);
+      box-shadow: 30px 30px 0 rgba(201, 160, 61, 0.2);
+    }
+    
+    /* ---------- SECTION HEADERS ---------- */
+    .section-header {
+      position: relative;
+      margin-bottom: 3rem;
+    }
+    .section-header h2 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .gold-line {
+      width: 80px;
+      height: 3px;
+      background: var(--am-gold);
+      margin: 15px auto 5px;
+    }
+    
+    /* ---------- PREMIUM CAR CARDS ---------- */
+    .car-card {
+      background: var(--am-dark-bg);
+      border: none;
+      border-radius: 0;
+      transition: all 0.4s;
+      overflow: hidden;
+      height: 100%;
+    }
+    .car-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.7);
+      border-bottom: 2px solid var(--am-gold);
+    }
+    .car-card img {
+      border-radius: 0;
+      transition: 0.5s;
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+    .car-card:hover img {
+      transform: scale(1.02);
+    }
+    .card-body-custom {
+      padding: 1.5rem;
+    }
+    .car-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    
+    /* ---------- BANNER / MAGAZINE SECTION ---------- */
+    .banner-dark {
+      background: #080808;
+      padding: 4rem 0;
+      border-top: 1px solid #2a241a;
+      border-bottom: 1px solid #2a241a;
+    }
+    .feature-item i {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .feature-item h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* ---------- QUOTE SECTION ---------- */
+    .quote-card {
+      background: #111;
+      padding: 2rem;
+      border-left: 3px solid var(--am-gold);
+      transition: 0.3s;
+    }
+    
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #030303;
+      border-top: 1px solid #2a241a;
+      padding: 50px 0 30px;
+    }
+    footer a {
+      color: #b9b9b9;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    footer a:hover {
+      color: var(--am-gold);
+    }
+    .social-icons a {
+      font-size: 1.4rem;
+      margin-right: 20px;
+      color: var(--am-gold);
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      opacity: 0.7;
+    }
+    
+    /* ---------- RESPONSIVE FINE-TUNING ---------- */
+    @media (max-width: 992px) {
+      .hero-title { font-size: 3rem; }
+      .hero-section { text-align: center; }
+      .hero-sub { border-left: none; border-top: 2px solid var(--am-gold); padding-left: 0; padding-top: 15px; }
+      .section-header h2 { font-size: 2.2rem; }
+    }
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.4rem; }
+      .hero-section { padding: 130px 0 70px; }
+      .car-card img { height: 200px; }
+    }
+    
+    /* Custom utility */
+    .text-gold {
+      color: var(--am-gold);
+    }
+    hr.gold-hr {
+      border-color: rgba(201,160,61,0.3);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR==================== -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+   <img src="logo/Aston Martin Logo.png" alt="Aston Martin Logo" style="max-width: 100%; height: auto; width: 130px; display: block; margin: 0 auto;">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" href="discover.html">DISCOVER</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">SHOP</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">EVENTS</a></li>
+         <li class="nav-item"><a class="nav-link" href="feedback.html">FEEDBACK</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO SECTION - Black & Gold Premium -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <span class="gold-badge"><i class="fas fa-bolt me-1"></i> THRILL. DRIVEN.</span>
+          <h1 class="hero-title">Unleash The<br><span class="gold">British Beast</span></h1>
+          <p class="hero-sub my-4">Vantage · DB12 · Vanquish · DBX707. Precision engineering, timeless elegance and raw power.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="discover.html" class="btn btn-gold">DISCOVER RANGE</a>
+            <a href="contact.html" class="btn btn-outline-gold">REQUEST TEST DRIVE</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <img src="img/vantage-s-specs-desktop-2.webp" 
+               alt="Aston Martin Vantage" 
+               class="img-fluid hero-image-shadow">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ICONIC MODELS SECTION -->
+  <div class="container py-5 my-3">
+    <div class="section-header text-center">
+      <h2>Iconic Models</h2>
+      <div class="gold-line"></div>
+      <p class="text-secondary mt-2">Sculpted by power, defined by luxury – the heart of Aston Martin</p>
+    </div>
+    <div class="row g-4">
+      <!-- Model 1: Vantage -->
+      <div class="col-md-6 col-lg-3">
+        <div class="car-card">
+          <img src="img/V.jpg" alt="Aston Martin Vantage" class="w-100">
+          <div class="card-body-custom">
+            <h3 class="gold">Vantage</h3>
+            <p class="">Pure sports DNA, explosive performance with razor-sharp handling.</p>
+            <a href="discover.html" class="btn-outline-gold d-inline-block" style="padding: 6px 20px; font-size:0.7rem;">EXPLORE →</a>
+          </div>
+        </div>
+      </div>
+      <!-- Model 2: DB12 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="car-card">
+          <img src="img/DB12 Couple Light.webp" alt="Aston Martin DB12" class="w-100" height="auto" width="auto">
+          <div class="card-body-custom">
+            <h3 class="gold">DB12</h3>
+            <p>Super Tourer, next generation of power and intelligent luxury.</p>
+            <a href="discover.html" class="btn-outline-gold d-inline-block" style="padding: 6px 20px;">EXPLORE →</a>
+          </div>
+        </div>
+      </div>
+      <!-- Model 3: Vanquish -->
+      <div class="col-md-6 col-lg-3">
+        <div class="car-card">
+          <img src="img/DB12 V LFT FInal.webp" alt="Aston Martin Vanquish" class="w-100">
+          <div class="card-body-custom">
+            <h3 class="gold">Vanquish</h3>
+            <p>Flagship V12, ultimate grand tourer with breathtaking design.</p>
+            <a href="discover.html" class="btn-outline-gold d-inline-block" style="padding: 6px 20px;">EXPLORE →</a>
+          </div>
+        </div>
+      </div>
+      <!-- Model 4: DBX707 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="car-card">
+          <img src="img/db12s-specs-desktop.webp" alt="Aston Martin DBX707" class="w-100">
+          <div class="card-body-custom">
+            <h3 class="gold">DBX707</h3>
+            <p>The world's most powerful luxury SUV, uncompromising and bold.</p>
+            <a href="discover.html" class="btn-outline-gold d-inline-block" style="padding: 6px 20px;">EXPLORE →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAGAZINE & PRE-OWNED BANNER (Black & Gold) -->
+  <div class="banner-dark">
+    <div class="container">
+      <div class="row text-center g-4">
+        <div class="col-md-6">
+          <i class="fas fa-book-open gold fa-3x mb-3"></i>
+          <h3 class="gold">Aston Martin Magazine</h3>
+          <p class="px-3">The art of driving, heritage and future innovation.</p>
+          <a href="#" class="btn-outline-gold mt-2 d-inline-block">READ ONLINE</a>
+        </div>
+        <div class="col-md-6">
+          <i class="fas fa-car-side gold fa-3x mb-3"></i>
+          <h3 class="gold">Aston Martin Pre-Owned</h3>
+          <p class="px-3">Certified luxury, exceptional provenance & confidence.</p>
+          <a href="#" class="btn-outline-gold mt-2 d-inline-block">DISCOVER</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENGINEERING EXCELLENCE QUOTE SECTION -->
+  <div class="container my-5 py-4">
+    <div class="section-header text-center">
+      <h2>Engineering <span class="gold">Excellence</span></h2>
+      <div class="gold-line"></div>
+      <p>Experience the blend of craftsmanship and cutting-edge technology</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="quote-card text-center">
+          <i class="fas fa-quote-left fa-2x gold mb-3"></i>
+          <p class="fs-5 fst-italic">“Power, Beauty and Soul – since 1913, we create automotive icons that stir the senses.”</p>
+          <span class="gold fw-bold">— Aston Martin Heritage</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER (consistent with all pages) -->
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <h5 class="gold mb-3">ASTON MARTIN</h5>
+        <p class="small">Iconic luxury British sports cars. Since 1913, power, beauty and soul.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="col-md-2">
+        <h5>Explore</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html" class="text-decoration-none">Home</a></li>
+          <li><a href="discover.html" class="text-decoration-none">Discover</a></li>
+          <li><a href="shop.html" class="text-decoration-none">Shop</a></li>
+          <li><a href="events.html" class="text-decoration-none">Events</a></li>
+          <li><a href="contact.html" class="text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Legal</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cookie Preferences</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Concierge</h5>
+        <p><i class="fas fa-envelope gold me-2"></i> <a href="mailto:concierge@astonmartin.com">concierge@astonmartin.com</a></p>
+        <p><i class="fas fa-phone-alt gold me-2"></i> +44 (0)1908 610620</p>
+      </div>
+    </div>
+    <hr class="gold-hr mt-4">
+    <div class="text-center small text-secondary">
+      © 2026 Aston Martin. The Art of British Performance. All trademarks reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Active link highlight based on current URL (for when other pages exist)
+  const currentLocation = window.location.pathname;
+  const navLinks = document.querySelectorAll('.nav-link');
+  navLinks.forEach(link => {
+    const linkPath = link.getAttribute('href');
+    if (linkPath && currentLocation.includes(linkPath) && linkPath !== 'index.html') {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    }
+    if (currentLocation.endsWith('/') || currentLocation.endsWith('index.html')) {
+      if (link.getAttribute('href') === 'index.html') {
+        link.classList.add('active');
+      }
+    }
+  });
+  
+  // Smooth scroll for any anchor (just premium UX)
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href !== "#" && href !== "#!" && href.length > 1) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+  
+
+</script>
+</body>
+</html>

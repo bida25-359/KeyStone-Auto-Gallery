@@ -1,0 +1,298 @@
+/* ============================================
+   ASTON MARTIN - PREMIUM BLACK & GOLD THEME
+   External Stylesheet (shared across all pages)
+   ============================================ */
+
+/* ---------- ROOT VARIABLES ---------- */
+:root {
+  --am-black: #0a0a0a;
+  --am-gold: #c9a03d;
+  --am-gold-dark: #b58b2d;
+  --am-gray: #e0e0e0;
+  --am-gray-dark: #888;
+  --am-charcoal: #111111;
+  --am-card-bg: #141414;
+  --am-border: #2a241a;
+}
+
+/* ---------- GLOBAL RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--am-black);
+  color: var(--am-gray);
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, .serif, .logo-font {
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 1px;
+}
+
+/* ---------- COLOR UTILITIES ---------- */
+.gold {
+  color: var(--am-gold) !important;
+}
+.bg-gold {
+  background-color: var(--am-gold) !important;
+}
+.border-gold {
+  border-color: var(--am-gold) !important;
+}
+.text-secondary-custom {
+  color: var(--am-gray-dark) !important;
+}
+
+/* ---------- PREMIUM BUTTONS ---------- */
+.btn-gold {
+  background-color: var(--am-gold);
+  color: #0a0a0a;
+  border: none;
+  font-weight: 600;
+  padding: 12px 32px;
+  border-radius: 0;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-gold:hover {
+  background-color: var(--am-gold-dark);
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(201, 160, 61, 0.2);
+}
+
+.btn-outline-gold {
+  border: 1.5px solid var(--am-gold);
+  background: transparent;
+  color: var(--am-gold);
+  border-radius: 0;
+  padding: 10px 28px;
+  font-weight: 500;
+  transition: 0.3s;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-outline-gold:hover {
+  background: var(--am-gold);
+  color: #0a0a0a;
+  transform: translateY(-2px);
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  background-color: rgba(10, 10, 10, 0.96) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(201, 160, 61, 0.3);
+  padding: 1rem 0;
+}
+.navbar-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--am-gold) !important;
+}
+.nav-link {
+  color: #ddd !important;
+  font-weight: 500;
+  margin: 0 8px;
+  letter-spacing: 1px;
+  transition: 0.3s;
+  position: relative;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--am-gold) !important;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--am-gold);
+  transition: width 0.3s;
+}
+.nav-link:hover::after, .nav-link.active::after {
+  width: 100%;
+}
+
+/* ---------- HERO SECTIONS ---------- */
+.hero-title {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+.gold-badge {
+  background: rgba(201, 160, 61, 0.15);
+  color: var(--am-gold);
+  padding: 6px 16px;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(4px);
+}
+
+/* ---------- SECTION HEADERS ---------- */
+.section-header {
+  position: relative;
+  margin-bottom: 3rem;
+}
+.section-header h2 {
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+.gold-line {
+  width: 80px;
+  height: 3px;
+  background: var(--am-gold);
+  margin: 15px auto 5px;
+}
+
+/* ---------- FORM STYLES (for Contact Page) ---------- */
+.form-control, .form-select {
+  background-color: #1c1c1c;
+  border: 1px solid #3a3530;
+  color: white;
+  border-radius: 0;
+  padding: 12px;
+}
+.form-control:focus, .form-select:focus {
+  background-color: #222;
+  border-color: var(--am-gold);
+  box-shadow: 0 0 0 0.2rem rgba(201, 160, 61, 0.25);
+  color: white;
+}
+.form-label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: #bbb;
+}
+.required-field::after {
+  content: '*';
+  color: var(--am-gold);
+  margin-left: 4px;
+}
+
+/* ---------- CONTACT SPECIFIC ---------- */
+.contact-info-card {
+  background: var(--am-charcoal);
+  padding: 2rem;
+  height: 100%;
+  border-left: 3px solid transparent;
+  transition: 0.3s;
+}
+.contact-info-card:hover {
+  border-left-color: var(--am-gold);
+  background: #161616;
+}
+.contact-info-card i {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+.contact-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(201, 160, 61, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.contact-icon i {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: #030303;
+  border-top: 1px solid var(--am-border);
+  padding: 50px 0 30px;
+  margin-top: 0;
+}
+footer a {
+  color: #b9b9b9;
+  text-decoration: none;
+  transition: 0.2s;
+}
+footer a:hover {
+  color: var(--am-gold);
+}
+.social-icons a {
+  font-size: 1.4rem;
+  margin-right: 20px;
+  color: var(--am-gold);
+  transition: 0.2s;
+  display: inline-block;
+}
+.social-icons a:hover {
+  opacity: 0.7;
+  transform: translateY(-2px);
+}
+footer h5 {
+  font-family: 'Cormorant Garamond', serif;
+  margin-bottom: 1.2rem;
+  letter-spacing: 1px;
+}
+.hr-gold {
+  border-color: rgba(201, 160, 61, 0.2);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 992px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+  .section-header h2 {
+    font-size: 2.2rem;
+  }
+}
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  .btn-gold, .btn-outline-gold {
+    padding: 8px 20px;
+    font-size: 0.7rem;
+  }
+}
+
+/* ---------- UTILITY CLASSES ---------- */
+.container-custom {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.text-gold {
+  color: var(--am-gold);
+}
+.bg-black-custom {
+  background-color: #080808;
+}
+.border-top-gold {
+  border-top: 1px solid rgba(201, 160, 61, 0.2);
+}
+.border-bottom-gold {
+  border-bottom: 1px solid rgba(201, 160, 61, 0.2);
+}

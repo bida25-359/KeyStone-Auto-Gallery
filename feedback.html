@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aston Martin | Feedback — Your Voice Matters</title>
+
+  <!--Favicon-->
+  <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+
+  <!-- Bootstrap 5.3 + Icons + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- External CSS - shared with all pages -->
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <style>
+    .feedback-hero {
+      background: linear-gradient(135deg, #000000 30%, #1a1208 100%);
+      padding: 160px 0 80px;
+      position: relative;
+    }
+    
+    .feedback-container {
+      background: #0d0d0d;
+      padding: 2.5rem;
+      border: 1px solid rgba(201, 160, 61, 0.15);
+      margin-bottom: 2rem;
+    }
+    
+    /* Star Rating Styles */
+    .star-rating {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+    .star-rating input {
+      display: none;
+    }
+    .star-rating label {
+      font-size: 2rem;
+      color: #444;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .star-rating label:hover,
+    .star-rating label:hover ~ label,
+    .star-rating input:checked ~ label {
+      color: var(--am-gold, #c9a03d);
+    }
+    .rating-caption {
+      margin-left: 1rem;
+      font-size: 0.85rem;
+      color: var(--am-gold, #c9a03d);
+    }
+    
+    /* Experience Cards */
+    .experience-option {
+      background: #111;
+      border: 1px solid #2a241a;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .experience-option:hover {
+      border-color: var(--am-gold, #c9a03d);
+      background: #1a1a1a;
+    }
+    .experience-option.selected {
+      border-color: var(--am-gold, #c9a03d);
+      background: rgba(201, 160, 61, 0.1);
+    }
+    .experience-option i {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Testimonial Preview */
+    .testimonial-preview {
+      background: linear-gradient(135deg, #0a0a0a, #14100a);
+      padding: 2rem;
+      border-left: 3px solid var(--am-gold, #c9a03d);
+      margin-top: 2rem;
+    }
+    
+    @media (max-width: 992px) {
+      .feedback-hero { padding: 130px 0 60px; }
+      .feedback-container { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+   <img src="logo/Aston Martin Logo.png" alt="Aston Martin Logo" style="max-width: 100%; height: auto; width: 130px; display: block; margin: 0 auto;">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" href="discover.html">DISCOVER</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">SHOP</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">EVENTS</a></li>
+        <li class="nav-item"><a class="nav-link" href="feedback.html">FEEDBACK</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Feedback Hero -->
+  <section class="feedback-hero">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 text-center mx-auto">
+          <span class="gold-badge"><i class="fas fa-comment-dots me-2"></i> YOUR VOICE MATTERS</span>
+          <h1 class="hero-title">Shape the <span class="gold">Future</span> of Aston Martin</h1>
+          <p class="lead mt-3">Your feedback drives our pursuit of excellence. Share your experience, suggestions, or simply let us know how we can serve you better.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Feedback Form -->
+  <div class="container py-5">
+    <div class="row g-5">
+      <!-- Feedback Form Column -->
+      <div class="col-lg-7">
+        <div class="feedback-container">
+          <div class="section-header text-center mb-4">
+            <h2>Share Your <span class="gold">Feedback</span></h2>
+            <div class="gold-line"></div>
+            <p class="text-secondary mt-2">We value every opinion — help us exceed expectations</p>
+          </div>
+          
+          <form action="#" method="post" id="feedbackForm">
+            <!-- Personal Information -->
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="firstName" class="form-label required-field">FIRST NAME</label>
+                <input type="text" class="form-control" id="firstName" name="firstName" required placeholder="Enter your first name">
+              </div>
+              <div class="col-md-6">
+                <label for="lastName" class="form-label required-field">LAST NAME</label>
+                <input type="text" class="form-control" id="lastName" name="lastName" required placeholder="Enter your last name">
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label required-field">EMAIL ADDRESS</label>
+                <input type="email" class="form-control" id="email" name="email" required placeholder="your@email.com">
+              </div>
+              <div class="col-md-6">
+                <label for="country" class="form-label">COUNTRY</label>
+                <select class="form-select" id="country" name="country">
+                  <option value="" selected>Select your country</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="USA">United States</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Germany">Germany</option>
+                  <option value="France">France</option>
+                  <option value="Italy">Italy</option>
+                  <option value="UAE">United Arab Emirates</option>
+                  <option value="China">China</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            
+            <!-- Star Rating Section -->
+            <div class="mt-4">
+              <label class="form-label required-field">OVERALL RATING</label>
+              <div class="star-rating">
+                <input type="radio" id="star5" name="rating" value="5" required>
+                <label for="star5" title="Excellent"><i class="fas fa-star"></i></label>
+                <input type="radio" id="star4" name="rating" value="4">
+                <label for="star4" title="Very Good"><i class="fas fa-star"></i></label>
+                <input type="radio" id="star3" name="rating" value="3">
+                <label for="star3" title="Good"><i class="fas fa-star"></i></label>
+                <input type="radio" id="star2" name="rating" value="2">
+                <label for="star2" title="Fair"><i class="fas fa-star"></i></label>
+                <input type="radio" id="star1" name="rating" value="1">
+                <label for="star1" title="Poor"><i class="fas fa-star"></i></label>
+                <span class="rating-caption" id="ratingCaption">Click to rate</span>
+              </div>
+            </div>
+            
+            <!-- Experience Type Selection -->
+            <div class="mt-4">
+              <label class="form-label required-field">WHAT IS YOUR FEEDBACK ABOUT?</label>
+              <div class="row g-2 mt-1">
+                <div class="col-6 col-md-4">
+                  <div class="experience-option" data-exp="ownership">
+                    <i class="fas fa-car"></i>
+                    <div class="small">Vehicle Ownership</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="experience-option" data-exp="service">
+                    <i class="fas fa-wrench"></i>
+                    <div class="small">Service Experience</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="experience-option" data-exp="boutique">
+                    <i class="fas fa-shopping-bag"></i>
+                    <div class="small">Boutique / Shop</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="experience-option" data-exp="events">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div class="small">Events Experience</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="experience-option" data-exp="website">
+                    <i class="fas fa-globe"></i>
+                    <div class="small">Website Feedback</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="experience-option" data-exp="general">
+                    <i class="fas fa-comments"></i>
+                    <div class="small">General Suggestion</div>
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" id="feedbackCategory" name="feedbackCategory" required>
+            </div>
+            
+            <!-- Message / Feedback -->
+            <div class="mt-4">
+              <label for="message" class="form-label required-field">YOUR FEEDBACK</label>
+              <textarea class="form-control" id="message" name="message" rows="5" required placeholder="Please share your thoughts, suggestions, or experience with us..."></textarea>
+            </div>
+            
+            <!-- Additional Suggestions -->
+            <div class="mt-3">
+              <label for="suggestions" class="form-label">IMPROVEMENT SUGGESTIONS (Optional)</label>
+              <textarea class="form-control" id="suggestions" name="suggestions" rows="3" placeholder="What would you like to see improved?"></textarea>
+            </div>
+            
+            <!-- Would Recommend? -->
+            <div class="mt-4">
+              <label class="form-label">WOULD YOU RECOMMEND ASTON MARTIN TO OTHERS?</label>
+              <div class="d-flex gap-4 mt-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="recommend" id="recommendYes" value="yes">
+                  <label class="form-check-label" for="recommendYes">Absolutely Yes</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="recommend" id="recommendMaybe" value="maybe">
+                  <label class="form-check-label" for="recommendMaybe">Maybe / Unsure</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="recommend" id="recommendNo" value="no">
+                  <label class="form-check-label" for="recommendNo">Not Likely</label>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Permission to Contact -->
+            <div class="mt-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="contactPermission">
+                <label class="form-check-label small text-secondary" for="contactPermission">
+                  Aston Martin may contact me regarding this feedback for follow-up or clarification.
+                </label>
+              </div>
+              <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" id="privacyConsent" required>
+                <label class="form-check-label small text-secondary" for="privacyConsent">
+                  I have read and agree to the <a href="#" class="gold">Privacy Policy</a>.
+                </label>
+              </div>
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="mt-4">
+              <button type="submit" class="btn-gold w-100" style="padding: 14px;">
+                SUBMIT FEEDBACK <i class="fas fa-paper-plane ms-2"></i>
+              </button>
+            </div>
+          </form>
+          
+          <!-- Success Message -->
+          <div id="feedbackSuccessMessage" class="alert alert-success mt-4" style="display: none; background: #1a3a1a; border-color: var(--am-gold); color: var(--am-gold);">
+            <i class="fas fa-check-circle me-2"></i> Thank you for your valuable feedback! Your voice helps shape the future of Aston Martin.
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Column - Testimonial & Stats -->
+      <div class="col-lg-5">
+        <!-- Inspirational Quote -->
+        <div class="testimonial-preview">
+          <i class="fas fa-quote-left fa-2x gold mb-3"></i>
+          <p class="fst-italic fs-5">"Excellence is not a destination — it's a continuous journey fueled by those who dare to share their truth."</p>
+          <p class="gold mt-2">— Lawrence Stroll, Executive Chairman</p>
+        </div>
+        
+        <!-- What We Do With Feedback -->
+        <div class="dealer-card mt-4">
+          <i class="fas fa-chart-line gold fa-2x mb-3"></i>
+          <h4 class="gold">How We Use Your Feedback</h4>
+          <ul class="list-unstyled mt-3">
+            <li class="mb-2"><i class="fas fa-check-circle gold me-2"></i> Directly reviewed by our product team</li>
+            <li class="mb-2"><i class="fas fa-check-circle gold me-2"></i> Shapes future vehicle development</li>
+            <li class="mb-2"><i class="fas fa-check-circle gold me-2"></i> Improves client experience standards</li>
+            <li class="mb-2"><i class="fas fa-check-circle gold me-2"></i> Recognizes exceptional team members</li>
+          </ul>
+        </div>
+        
+        <!-- Recent Feedback Stats -->
+        <div class="dealer-card mt-4">
+          <i class="fas fa-star gold fa-2x mb-3"></i>
+          <h4 class="gold">Client Satisfaction</h4>
+          <div class="mt-3">
+            <div class="d-flex justify-content-between mb-1">
+              <span>Overall Experience</span>
+              <span class="gold">4.8 / 5.0</span>
+            </div>
+            <div class="progress mb-3" style="height: 4px; background: #2a241a;">
+              <div class="progress-bar bg-gold" style="width: 96%;"></div>
+            </div>
+            <div class="d-flex justify-content-between mb-1">
+              <span>Quality of Service</span>
+              <span class="gold">4.9 / 5.0</span>
+            </div>
+            <div class="progress mb-3" style="height: 4px; background: #2a241a;">
+              <div class="progress-bar bg-gold" style="width: 98%;"></div>
+            </div>
+            <div class="d-flex justify-content-between mb-1">
+              <span>Likelihood to Recommend</span>
+              <span class="gold">94%</span>
+            </div>
+            <div class="progress mb-3" style="height: 4px; background: #2a241a;">
+              <div class="progress-bar bg-gold" style="width: 94%;"></div>
+            </div>
+          </div>
+          <p class="small text-secondary mt-2">Based on 2,847 client responses (2025-2026)</p>
+        </div>
+        
+        <!-- Link to Test Drive -->
+        <div class="dealer-card mt-4 text-center">
+          <i class="fas fa-key gold fa-2x mb-3"></i>
+          <h4 class="gold">Experience It Yourself</h4>
+          <p class="small">The best feedback comes from firsthand experience. Schedule your private test drive today.</p>
+          <a href="contact.html" class="btn-outline-gold btn-sm mt-2 d-inline-block">REQUEST TEST DRIVE</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Recent Client Testimonials Section -->
+  <div class="bg-black-custom py-5 mt-4 border-top-gold border-bottom-gold">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2>What Our <span class="gold">Clients Say</span></h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="row g-4 mt-2">
+        <div class="col-md-4">
+          <div class="testimonial-card" style="background: #111; padding: 1.5rem;">
+            <i class="fas fa-star gold"></i><i class="fas fa-star gold ms-1"></i><i class="fas fa-star gold ms-1"></i><i class="fas fa-star gold ms-1"></i><i class="fas fa-star gold ms-1"></i>
+            <p class="mt-2 fst-italic">"The DB12 is a masterpiece. Aston Martin's attention to detail is beyond compare."</p>
+            <p class="gold mt-2 mb-0">— James Whitaker</p>
+            <small class="text-secondary">DB12 Owner</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card" style="background: #111; padding: 1.5rem;">
+            <i class="fas fa-star gold"></i><i class="fas fa-star gold ms-1"></i><i class="fas fa-star gold ms-1"></i><i class="fas fa-star gold ms-1"></i><i class="fas fa-star gold ms-1"></i>
+            <p class="mt-2 fst-italic">"Exceptional service from the concierge team. They made my purchase seamless."</p>
+            <p class="gold mt-2 mb-0">— Sarah Chen</p>
+            <small class="text-secondary">Vantage Owner</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card" style="background: #111; padding: 1.5rem;">
+            <i class="fas fa-star gold"></i><i class="fas fa-star gold ms-1"></i><i class="fas fa-star gold ms-1"></i><i class="fas fa-star gold ms-1"></i><i class="fas fa-star gold ms-1"></i>
+            <p class="mt-2 fst-italic">"The Track Academy was unforgettable. Pure adrenaline and world-class instruction."</p>
+            <p class="gold mt-2 mb-0">— Michael Rodriguez</p>
+            <small class="text-secondary">Track Day Participant</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <h5 class="gold mb-3">ASTON MARTIN</h5>
+        <p class="small">Iconic luxury British sports cars. Since 1913, power, beauty and soul.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="col-md-2">
+        <h5>Explore</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="discover.html">Discover</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Legal</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cookie Preferences</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Connect</h5>
+        <p><i class="fas fa-envelope gold me-2"></i> <a href="mailto:feedback@astonmartin.com">feedback@astonmartin.com</a></p>
+        <p><i class="fas fa-phone-alt gold me-2"></i> +44 (0)1908 610620</p>
+      </div>
+    </div>
+    <hr class="hr-gold mt-4">
+    <div class="text-center small text-secondary">
+      © 2026 Aston Martin. The Art of British Performance. Your feedback drives our excellence.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Active navigation highlight
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.getAttribute('href') === 'feedback.html') link.classList.add('active');
+  });
+  
+  // Star rating caption update
+  const starInputs = document.querySelectorAll('.star-rating input');
+  const ratingCaption = document.getElementById('ratingCaption');
+  const ratingLabels = {
+    '5': 'Excellent — Outstanding experience',
+    '4': 'Very Good — Above expectations',
+    '3': 'Good — Satisfactory experience',
+    '2': 'Fair — Room for improvement',
+    '1': 'Poor — Needs immediate attention'
+  };
+  
+  starInputs.forEach(input => {
+    input.addEventListener('change', function() {
+      if (ratingCaption) {
+        ratingCaption.textContent = ratingLabels[this.value] || 'Click to rate';
+      }
+    });
+  });
+  
+  // Experience selection handling
+  const expOptions = document.querySelectorAll('.experience-option');
+  const feedbackCategory = document.getElementById('feedbackCategory');
+  
+  expOptions.forEach(option => {
+    option.addEventListener('click', function() {
+      expOptions.forEach(opt => opt.classList.remove('selected'));
+      this.classList.add('selected');
+      const categoryValue = this.getAttribute('data-exp');
+      feedbackCategory.value = categoryValue;
+      
+      // Also update a hidden display or just store value
+      console.log('Selected category:', categoryValue);
+    });
+  });
+  
+  // Form submission handling
+  const feedbackForm = document.getElementById('feedbackForm');
+  const successMessage = document.getElementById('feedbackSuccessMessage');
+  
+  if (feedbackForm) {
+    feedbackForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Check if rating is selected
+      const ratingSelected = document.querySelector('.star-rating input:checked');
+      if (!ratingSelected) {
+        alert('Please select an overall rating.');
+        return;
+      }
+      
+      // Check if feedback category is selected
+      if (!feedbackCategory.value) {
+        alert('Please select what your feedback is about.');
+        return;
+      }
+      
+      // Check HTML5 validation
+      if (feedbackForm.checkValidity()) {
+        successMessage.style.display = 'block';
+        feedbackForm.reset();
+        
+        // Reset custom selections
+        expOptions.forEach(opt => opt.classList.remove('selected'));
+        feedbackCategory.value = '';
+        if (ratingCaption) ratingCaption.textContent = 'Click to rate';
+        
+        // Scroll to success
+        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        setTimeout(() => {
+          successMessage.style.display = 'none';
+        }, 5000);
+      } else {
+        feedbackForm.reportValidity();
+      }
+    });
+  }
+</script>
+</body>
+</html>

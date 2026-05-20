@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aston Martin | Contact — Concierge & Enquiries</title>
+
+  <!--Favicon-->
+  <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+
+  <!-- Bootstrap 5.3 + Icons + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- External CSS - shared with events page -->
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <style>
+    .contact-hero {
+      background: linear-gradient(135deg, #000000 30%, #1a1208 100%);
+      padding: 160px 0 80px;
+      position: relative;
+    }
+    
+    .contact-info-card {
+      background: var(--am-charcoal, #111111);
+      padding: 2rem;
+      height: 100%;
+      transition: all 0.3s;
+      border-bottom: 2px solid transparent;
+    }
+    .contact-info-card:hover {
+      border-bottom-color: var(--am-gold, #c9a03d);
+      transform: translateY(-5px);
+    }
+    .contact-info-card i {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    
+    .dealer-card {
+      background: #0c0c0c;
+      padding: 1.5rem;
+      transition: 0.3s;
+      border-left: 2px solid transparent;
+    }
+    .dealer-card:hover {
+      border-left-color: var(--am-gold, #c9a03d);
+      background: #121212;
+    }
+    
+    .form-container {
+      background: #0d0d0d;
+      padding: 2rem;
+      border: 1px solid rgba(201, 160, 61, 0.15);
+    }
+    
+    .map-placeholder {
+      background: #1a1a1a;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(201, 160, 61, 0.2);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .map-placeholder:hover {
+      border-color: var(--am-gold, #c9a03d);
+      background: #222;
+    }
+    
+    /* Modal custom styling for premium feel */
+    .modal-content {
+      background: #0a0a0a;
+      border: 1px solid rgba(201, 160, 61, 0.3);
+      border-radius: 0;
+    }
+    .modal-header {
+      border-bottom: 1px solid rgba(201, 160, 61, 0.2);
+      padding: 1.2rem 1.5rem;
+    }
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--am-gold, #c9a03d);
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+    .modal-header .btn-close {
+      background-color: white;
+      opacity: 0.7;
+    }
+    .modal-header .btn-close:hover {
+      opacity: 1;
+    }
+    .modal-body {
+      padding: 0;
+    }
+    .map-iframe-container {
+      width: 100%;
+      height: 500px;
+    }
+    .map-iframe-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .modal-footer {
+      border-top: 1px solid rgba(201, 160, 61, 0.2);
+      background: #0d0d0d;
+    }
+    
+    @media (max-width: 992px) {
+      .contact-hero { padding: 130px 0 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <img src="logo/Aston Martin Logo.png" alt="Aston Martin Logo" style="max-width: 100%; height: auto; width: 130px; display: block; margin: 0 auto;">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" href="discover.html">DISCOVER</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">SHOP</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">EVENTS</a></li>
+        <li class="nav-item"><a class="nav-link" href="feedback.html">FEEDBACK</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">CONTACT</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Contact Hero -->
+  <section class="contact-hero">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 text-center mx-auto">
+          <span class="gold-badge"><i class="fas fa-headset me-2"></i> CONCIERGE SERVICES</span>
+          <h1 class="hero-title">Connect With <span class="gold">Excellence</span></h1>
+          <p class="lead mt-3">Whether you seek a private viewing, test drive, or ownership guidance — our dedicated team awaits to assist you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Info Cards -->
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="contact-info-card text-center">
+          <i class="fas fa-phone-alt gold"></i>
+          <h4 class="gold mt-3">Concierge Hotline</h4>
+          <p class="mb-2"><strong>+44 (0)1908 610620</strong></p>
+          <p class="small text-secondary">Mon-Fri: 9:00 - 18:00 GMT<br>Sat: 10:00 - 16:00 GMT</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-info-card text-center">
+          <i class="fas fa-envelope gold"></i>
+          <h4 class="gold mt-3">Email Enquiries</h4>
+          <p class="mb-2"><strong>concierge@astonmartin.com</strong></p>
+          <p class="mb-2"><strong>bespoke@astonmartin.com</strong></p>
+          <p class="small text-secondary">Response within 24 hours</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-info-card text-center">
+          <i class="fas fa-map-marker-alt gold"></i>
+          <h4 class="gold mt-3">Global Headquarters</h4>
+          <p class="mb-2">Gaydon, Warwick<br>CV35 0DB, United Kingdom</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Form & Map Section -->
+  <div class="container py-4">
+    <div class="row g-5">
+      <!-- Contact Form - with HTML5 validation -->
+      <div class="col-lg-7">
+        <div class="form-container">
+          <div class="section-header text-center mb-4">
+            <h2>Send an <span class="gold">Enquiry</span></h2>
+            <div class="gold-line"></div>
+            <p class="text-secondary mt-2">Complete the form below and our team will respond promptly</p>
+          </div>
+          
+          <form action="#" method="post" id="contactForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="firstName" class="form-label required-field">FIRST NAME</label>
+                <input type="text" class="form-control" id="firstName" name="firstName" required placeholder="Enter your first name">
+              </div>
+              <div class="col-md-6">
+                <label for="lastName" class="form-label required-field">LAST NAME</label>
+                <input type="text" class="form-control" id="lastName" name="lastName" required placeholder="Enter your last name">
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label required-field">EMAIL ADDRESS</label>
+                <input type="email" class="form-control" id="email" name="email" required placeholder="your@email.com">
+              </div>
+              <div class="col-md-6">
+                <label for="phone" class="form-label">PHONE NUMBER</label>
+                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+44 ...">
+              </div>
+              <div class="col-12">
+                <label for="subject" class="form-label required-field">SUBJECT</label>
+                <select class="form-select" id="subject" name="subject" required>
+                  <option value="" disabled selected>Select an enquiry type</option>
+                  <option value="test-drive">Request a Test Drive</option>
+                  <option value="bespoke">Bespoke / Q Commission</option>
+                  <option value="events">Events & Experiences</option>
+                  <option value="service">Service & Maintenance</option>
+                  <option value="general">General Enquiry</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="message" class="form-label required-field">MESSAGE</label>
+                <textarea class="form-control" id="message" name="message" rows="5" required placeholder="Tell us about your enquiry..."></textarea>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="privacyConsent" required>
+                  <label class="form-check-label small text-secondary" for="privacyConsent">
+                    I have read and agree to the <a href="#" class="gold">Privacy Policy</a> and consent to being contacted.
+                  </label>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-gold w-100" style="padding: 14px;">SUBMIT ENQUIRY <i class="fas fa-arrow-right ms-2"></i></button>
+              </div>
+            </div>
+          </form>
+          
+          <div id="formSuccessMessage" class="alert alert-success mt-4" style="display: none; background: #1a3a1a; border-color: var(--am-gold); color: var(--am-gold);">
+            <i class="fas fa-check-circle me-2"></i> Thank you for your enquiry. An Aston Martin Concierge will contact you shortly.
+          </div>
+        </div>
+      </div>
+      
+      <!-- Map & Additional Info -->
+      <div class="col-lg-5">
+        <!-- Map Placeholder with click to open modal -->
+        <div class="map-placeholder mb-4" data-bs-toggle="modal" data-bs-target="#mapModal" style="cursor: pointer;">
+          <div class="text-center">
+            <i class="fas fa-map-marked-alt fa-3x gold mb-3"></i>
+            <p class="gold mb-1">Aston Martin Headquarters</p>
+            <p class="small text-secondary">Gaydon, Warwickshire, UK</p>
+            <span class="btn-outline-gold btn-sm d-inline-block mt-2" style="pointer-events: none;">VIEW LARGER MAP</span>
+          </div>
+        </div>
+        
+        <div class="dealer-card">
+          <i class="fas fa-building gold fa-2x mb-3"></i>
+          <h4 class="gold">Global Showrooms</h4>
+          <p class="small">Visit our flagship locations worldwide:</p>
+          <ul class="list-unstyled mt-3">
+            <li class="mb-2"><i class="fas fa-map-pin gold me-2"></i> <strong>London</strong> — 27 Berkeley Square, W1J 6EN</li>
+            <li class="mb-2"><i class="fas fa-map-pin gold me-2"></i> <strong>New York</strong> — 450 Park Avenue, NY 10022</li>
+            <li class="mb-2"><i class="fas fa-map-pin gold me-2"></i> <strong>Dubai</strong> — Sheikh Zayed Road, Emirates Towers</li>
+            <li class="mb-2"><i class="fas fa-map-pin gold me-2"></i> <strong>Shanghai</strong> — 88 Nanjing West Road</li>
+          </ul>
+        </div>
+        
+        <div class="dealer-card mt-3">
+          <i class="fas fa-clock gold fa-2x mb-3"></i>
+          <h4 class="gold">Service & Support</h4>
+          <p class="small">24/7 Roadside Assistance: <strong class="gold">0800 123 4567</strong></p>
+          <p class="small mt-2">For existing owners, access your dedicated service portal or schedule maintenance through our digital concierge.</p>
+          <a href="#" class="btn-outline-gold btn-sm mt-2 d-inline-block">OWNER PORTAL</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Dealership & Test Drive CTA -->
+  <div class="bg-black-custom py-5 mt-4 border-top-gold border-bottom-gold">
+    <div class="container">
+      <div class="row align-items-center text-center text-lg-start">
+        <div class="col-lg-8">
+          <h2 class="display-6">Experience <span class="gold">Aston Martin</span> Firsthand</h2>
+          <p class="mt-2">Schedule a private appointment at your nearest showroom. Our product specialists will curate a personalized journey through our range.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+          <a href="#" class="btn-gold">FIND A DEALER</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- FAQ / Quick Connect Accordion -->
+  <div class="container py-5">
+    <div class="section-header text-center">
+      <h2>Frequently Asked <span class="gold">Questions</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="accordion" id="faqAccordion" style="background: transparent;">
+          <div class="accordion-item" style="background: #111; border: 1px solid #2a241a;">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" style="background: #111; color: #e0e0e0;">
+                <span class="gold">How can I schedule a test drive?</span>
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-secondary" style="background: #161616;">
+                Simply complete the enquiry form above selecting "Request a Test Drive" as the subject, or call our Concierge Hotline. A specialist will arrange a personalized appointment at your preferred showroom.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item mt-2" style="background: #111; border: 1px solid #2a241a;">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" style="background: #111; color: #e0e0e0;">
+                <span class="gold">Do you offer international shipping for merchandise?</span>
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-secondary" style="background: #161616;">
+                Yes, the Aston Martin Boutique ships worldwide. Complimentary express delivery on orders above £500. Duties and taxes calculated at checkout.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item mt-2" style="background: #111; border: 1px solid #2a241a;">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" style="background: #111; color: #e0e0e0;">
+                <span class="gold">What is the Q by Aston Martin Personalization service?</span>
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-secondary" style="background: #161616;">
+                Q by Aston Martin is our bespoke commissioning service, allowing you to create a truly one-of-a-kind vehicle or accessory. From unique paint colours to personalized interior embroidery, our designers work directly with you.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Google Map Modal -->
+<div class="modal fade" id="mapModal" tabindex="-1" aria-labelledby="mapModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="mapModalLabel">
+          <i class="fas fa-map-marked-alt gold me-2"></i> Aston Martin Global Headquarters
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="map-iframe-container">
+          <!-- Embedded Google Map showing Aston Martin Headquarters in Gaydon, UK -->
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2451.1234567890123!2d-1.466234!3d52.187456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4877156c9d6f2c7d%3A0x8f8b7e8d2c4b5a6f!2sAston%20Martin%20Lagonda%20Ltd!5e0!3m2!1sen!2suk!4v1700000000000!5m2!1sen!2suk" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="d-flex justify-content-between w-100 align-items-center">
+          <div>
+            <i class="fas fa-location-dot gold me-1"></i>
+            <span class="small text-secondary">Gaydon, Warwick CV35 0DB, United Kingdom</span>
+          </div>
+          <div>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Aston+Martin+Headquarters+Gaydon" target="_blank" class="btn-outline-gold btn-sm" style="padding: 6px 16px;">
+              <i class="fas fa-directions me-1"></i> GET DIRECTIONS
+            </a>
+            <button type="button" class="btn-gold btn-sm ms-2" style="padding: 6px 16px;" data-bs-dismiss="modal">CLOSE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <h5 class="gold mb-3">ASTON MARTIN</h5>
+        <p class="small">Iconic luxury British sports cars. Since 1913, power, beauty and soul.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="col-md-2">
+        <h5>Explore</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="discover.html">Discover</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Legal</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cookie Preferences</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Connect</h5>
+        <p><i class="fas fa-envelope gold me-2"></i> <a href="mailto:concierge@astonmartin.com">concierge@astonmartin.com</a></p>
+        <p><i class="fas fa-phone-alt gold me-2"></i> +44 (0)1908 610620</p>
+        <p><i class="fab fa-whatsapp gold me-2"></i> +44 7700 123456</p>
+      </div>
+    </div>
+    <hr class="hr-gold mt-4">
+    <div class="text-center small text-secondary">
+      © 2026 Aston Martin. The Art of British Performance. All trademarks reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Active navigation highlight
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.getAttribute('href') === 'contact.html') link.classList.add('active');
+  });
+  
+  // Form submission handling with HTML5 validation
+  const contactForm = document.getElementById('contactForm');
+  const successMessage = document.getElementById('formSuccessMessage');
+  
+  if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Check HTML5 validation
+      if (contactForm.checkValidity()) {
+        // Display success message
+        successMessage.style.display = 'block';
+        contactForm.reset();
+        
+        // Scroll to success message
+        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        // Hide after 5 seconds
+        setTimeout(() => {
+          successMessage.style.display = 'none';
+        }, 5000);
+      } else {
+        contactForm.reportValidity();
+      }
+    });
+  }
+  
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href !== "#" && href !== "#!" && href.length > 1) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+  
+  // Optional: Open map modal programmatically if needed (already handled by data-bs-toggle)
+  console.log("Aston Martin Contact Page with Google Map Modal loaded.");
+</script>
+</body>
+</html>

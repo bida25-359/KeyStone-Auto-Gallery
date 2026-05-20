@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aston Martin | Discover — The Art of Uncompromising Luxury</title>
+
+  <!--Favicon-->
+  <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+
+  <!-- Bootstrap 5.3 + Icons + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --am-black: #0a0a0a;
+      --am-gold: #c9a03d;
+      --am-gold-dark: #b58b2d;
+      --am-gray: #e0e0e0;
+      --am-charcoal: #1a1a1a;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--am-black);
+      color: var(--am-gray);
+      scroll-behavior: smooth;
+    }
+    
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 1px;
+    }
+    
+    .gold { color: var(--am-gold) !important; }
+    .bg-gold { background-color: var(--am-gold) !important; }
+    
+    .btn-gold {
+      background-color: var(--am-gold);
+      color: #0a0a0a;
+      border: none;
+      font-weight: 600;
+      padding: 12px 32px;
+      border-radius: 0;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+    }
+    .btn-gold:hover {
+      background-color: var(--am-gold-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(201, 160, 61, 0.2);
+    }
+    .btn-outline-gold {
+      border: 1.5px solid var(--am-gold);
+      background: transparent;
+      color: var(--am-gold);
+      border-radius: 0;
+      padding: 10px 28px;
+      font-weight: 500;
+      transition: 0.3s;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+    .btn-outline-gold:hover {
+      background: var(--am-gold);
+      color: #0a0a0a;
+    }
+    
+    .navbar {
+      background-color: rgba(10, 10, 10, 0.96) !important;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 160, 61, 0.3);
+      padding: 1rem 0;
+    }
+    .navbar-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--am-gold) !important;
+    }
+    .nav-link {
+      color: #ddd !important;
+      font-weight: 500;
+      margin: 0 8px;
+      transition: 0.3s;
+      position: relative;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--am-gold) !important; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--am-gold);
+      transition: width 0.3s;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    
+    /* Hero with cinematic feel */
+    .discover-hero {
+      background: linear-gradient(135deg, #000000 30%, #1a1208 100%);
+      padding: 180px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .discover-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1536700503339-1e4bae2075b3?w=1600&auto=format');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+    .hero-title {
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .gold-badge {
+      background: rgba(201, 160, 61, 0.15);
+      color: var(--am-gold);
+      padding: 6px 16px;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(4px);
+    }
+    
+    .section-header h2 {
+      font-size: 2.8rem;
+      font-weight: 600;
+    }
+    .gold-line {
+      width: 80px;
+      height: 3px;
+      background: var(--am-gold);
+      margin: 15px auto 5px;
+    }
+    
+    /* Philosophy Cards - New Concept */
+    .philosophy-card {
+      background: var(--am-charcoal);
+      padding: 2rem;
+      height: 100%;
+      transition: all 0.4s;
+      border-bottom: 2px solid transparent;
+    }
+    .philosophy-card:hover {
+      border-bottom-color: var(--am-gold);
+      transform: translateY(-8px);
+    }
+    .philosophy-card i {
+      font-size: 2.5rem;
+      margin-bottom: 1.2rem;
+    }
+    
+    /* Immersive Story Blocks */
+    .story-block {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+      background: #0d0d0d;
+    }
+    .story-image {
+      flex: 1;
+      min-height: 400px;
+      background-size: cover;
+      background-position: center;
+    }
+    .story-content {
+      flex: 1;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    /* Craftsmanship Gallery */
+    .craft-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .craft-item img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: 0.6s;
+      filter: grayscale(0.3);
+    }
+    .craft-item:hover img {
+      transform: scale(1.05);
+      filter: grayscale(0);
+    }
+    .craft-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, #000);
+      padding: 2rem 1rem 1rem;
+      text-align: center;
+    }
+    
+    /* Ownership Experience */
+    .experience-card {
+      background: #111;
+      text-align: center;
+      padding: 2rem;
+      height: 100%;
+      border-left: 1px solid rgba(201,160,61,0.3);
+      transition: 0.3s;
+    }
+    .experience-card:hover {
+      border-left-color: var(--am-gold);
+      background: #161616;
+    }
+    
+    footer {
+      background: #030303;
+      border-top: 1px solid #2a241a;
+      padding: 50px 0 30px;
+    }
+    footer a {
+      color: #b9b9b9;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    footer a:hover { color: var(--am-gold); }
+    .social-icons a {
+      font-size: 1.4rem;
+      margin-right: 20px;
+      color: var(--am-gold);
+    }
+    
+    @media (max-width: 992px) {
+      .hero-title { font-size: 3rem; }
+      .story-block { flex-direction: column; }
+      .section-header h2 { font-size: 2rem; }
+      .discover-hero { padding: 140px 0 70px; }
+    }
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.3rem; }
+      .story-content { padding: 2rem; }
+    }
+    hr.gold-hr { border-color: rgba(201,160,61,0.2); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <img src="logo/Aston Martin Logo.png" alt="Aston Martin Logo" style="max-width: 100%; height: auto; width: 130px; display: block; margin: 0 auto;">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+        <li class="nav-item"><a class="nav-link active" href="discover.html">DISCOVER</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">SHOP</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">EVENTS</a></li>
+        <li class="nav-item"><a class="nav-link" href="feedback.html">FEEDBACK</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero - New Concept: "Beyond the Machine" -->
+  <section class="discover-hero">
+    <div class="container text-center">
+      <span class="gold-badge"><i class="fas fa-feather-alt me-2"></i> BEYOND THE MACHINE</span>
+      <h1 class="hero-title text-white">Where <span class="gold">Soul</span><br>Meets Velocity</h1>
+      <p class="lead mx-auto mt-4" style="max-width: 700px;">Every Aston Martin is not merely engineered — it is composed. A symphony of British heritage, artisanal craftsmanship, and visceral performance.</p>
+      <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+        <a href="#philosophy" class="btn btn-gold">DISCOVER PHILOSOPHY</a>
+        <a href="#craftsmanship" class="btn btn-outline-gold">THE ART OF MAKING</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Philosophy - "The Aston Martin Way" New Angle -->
+  <div class="container py-5" id="philosophy">
+    <div class="section-header text-center">
+      <h2>The <span class="gold">Aston Martin</span> Philosophy</h2>
+      <div class="gold-line"></div>
+      <p class="text-secondary mt-2">Three pillars that define every creation</p>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-md-4">
+        <div class="philosophy-card text-center">
+          <i class="fas fa-drafting-compass gold"></i>
+          <h3 class="gold fs-4">Timeless Design</h3>
+          <p>Proportions that breathe, surfaces that captivate. Our designers don't follow trends — they create heirlooms.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="philosophy-card text-center">
+          <i class="fas fa-heartbeat gold"></i>
+          <h3 class="gold fs-4">Emotional Engineering</h3>
+          <p>Every component, every stitch, every exhaust note is tuned to stir the soul, not just move the needle.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="philosophy-card text-center">
+          <i class="fas fa-crown gold"></i>
+          <h3 class="gold fs-4">British Aristocracy</h3>
+          <p>Hand-built in Gaydon, each car carries the DNA of a nation defined by rebellion, elegance, and innovation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Immersive Story: The Soul of Speed -->
+  <div class="story-block">
+    <div class="story-image" style="background-image: url('./img/Interior\ Scroller\ HD.webp');"></div>
+    <div class="story-content">
+      <span class="gold-badge d-inline-block mb-3" style="background: rgba(201,160,61,0.1);">THE DRIVING EXPERIENCE</span>
+      <h2 class="display-6 fw-bold">Not Just Speed. <span class="gold">Synergy.</span></h2>
+      <p class="mt-3">Aston Martin vehicles communicate with the driver through every sense — the resistance of the steering wheel, the growl of the combustion, the smell of leather and rubber. It's a dialogue between man and machine, amplified by decades of racing heritage. We don't build cars that simply transport; we build companions that exhilarate.</p>
+      <div class="mt-3">
+        <span class="me-4"><i class="fas fa-check-circle gold me-2"></i> Adaptive dynamics</span>
+        <span><i class="fas fa-check-circle gold me-2"></i> Driver-focused cockpit</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- The Art of Craftsmanship - Visual Gallery -->
+  <div class="container py-5" id="craftsmanship">
+    <div class="section-header text-center">
+      <h2>The <span class="gold">Art of Making</span></h2>
+      <div class="gold-line"></div>
+      <p class="text-secondary">Where human hands shape mechanical poetry</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="craft-item">
+          <img src="img/Seats Tile.webp" alt="Handcrafted interior">
+          <div class="craft-overlay">
+            <h5 class="gold mb-0">Hand-Stitched Leather</h5>
+            <small>40 hours per cabin</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="craft-item">
+          <img src="img/Engine Tile.webp" alt="Engine assembly">
+          <div class="craft-overlay">
+            <h5 class="gold mb-0">V12 Mastery</h5>
+            <small>Assembled by one artisan</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="craft-item">
+          <img src="img/Rear Tile.webp" alt="Paint perfection">
+          <div class="craft-overlay">
+            <h5 class="gold mb-0">Q by Aston Martin</h5>
+            <small>Bespoke personalization</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ownership Experience - New Lifestyle Concept -->
+  <div class="bg-black py-5" style="background: #080808;">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2>Beyond Ownership: <span class="gold">A Brotherhood</span></h2>
+        <div class="gold-line"></div>
+        <p class="text-secondary">When you acquire an Aston Martin, you enter an exclusive world</p>
+      </div>
+      <div class="row g-4 mt-2">
+        <div class="col-md-4">
+          <div class="experience-card">
+            <i class="fas fa-map-marked-alt fa-2x gold mb-3"></i>
+            <h4 class="gold">The Concierge Service</h4>
+            <p>Dedicated 24/7 personal assistance for travel, events, and automotive curation.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="experience-card">
+            <i class="fas fa-flag-checkered fa-2x gold mb-3"></i>
+            <h4 class="gold">Track Days & Academies</h4>
+            <p>Master your machine on world-renowned circuits with professional instruction.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="experience-card">
+            <i class="fas fa-globe-europe fa-2x gold mb-3"></i>
+            <h4 class="gold">Global Gatherings</h4>
+            <p>Exclusive rallies, private viewings, and the prestigious Aston Martin Owners Club.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to Experience - Immersive invitation -->
+  <div class="container py-5 text-center">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <i class="fas fa-champagne-glasses fa-3x gold mb-4"></i>
+        <h2 class="display-6">Your Aston Martin <span class="gold">Awaits</span></h2>
+        <p class="mb-4">Experience the difference of true bespoke luxury. Schedule a private viewing or request a curated test drive journey tailored to your desires.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="contact.html" class="btn-gold">REQUEST AN APPOINTMENT</a>
+          <a href="#" class="btn-outline-gold">DOWNLOAD THE BROCHURE</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <h5 class="gold mb-3">ASTON MARTIN</h5>
+        <p class="small">Since 1913, creating automotive icons that stir the senses and celebrate the art of British performance.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="col-md-2">
+        <h5>Discover</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="discover.html">Discover</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Legal</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cookie Preferences</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Concierge</h5>
+        <p><i class="fas fa-envelope gold me-2"></i> <a href="mailto:concierge@astonmartin.com">concierge@astonmartin.com</a></p>
+        <p><i class="fas fa-phone-alt gold me-2"></i> +44 (0)1908 610620</p>
+        <p><i class="fas fa-location-dot gold me-2"></i> Gaydon, England</p>
+      </div>
+    </div>
+    <hr class="gold-hr mt-4">
+    <div class="text-center small text-secondary">
+      © 2026 Aston Martin. The Art of British Performance. Discover beyond the drive.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Set active nav
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.getAttribute('href') === 'discover.html') link.classList.add('active');
+  });
+</script>
+</body>
+</html>

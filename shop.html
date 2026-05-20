@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aston Martin | Shop — Luxury Collection & Bespoke Merchandise</title>
+
+  <!--Favicon-->
+  <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+
+  <!-- Bootstrap 5.3 + Icons + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --am-black: #0a0a0a;
+      --am-gold: #c9a03d;
+      --am-gold-dark: #b58b2d;
+      --am-gray: #e0e0e0;
+      --am-charcoal: #111111;
+      --am-card-bg: #141414;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--am-black);
+      color: var(--am-gray);
+      scroll-behavior: smooth;
+    }
+    
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 1px;
+    }
+    
+    .gold { color: var(--am-gold) !important; }
+    .bg-gold { background-color: var(--am-gold) !important; }
+    .border-gold { border-color: var(--am-gold) !important; }
+    
+    /* Custom Premium Buttons */
+    .btn-gold {
+      background-color: var(--am-gold);
+      color: #0a0a0a;
+      border: none;
+      font-weight: 600;
+      padding: 12px 32px;
+      border-radius: 0;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+    }
+    .btn-gold:hover {
+      background-color: var(--am-gold-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(201, 160, 61, 0.2);
+      color: #000;
+    }
+    .btn-outline-gold {
+      border: 1.5px solid var(--am-gold);
+      background: transparent;
+      color: var(--am-gold);
+      border-radius: 0;
+      padding: 10px 28px;
+      font-weight: 500;
+      transition: 0.3s;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+    .btn-outline-gold:hover {
+      background: var(--am-gold);
+      color: #0a0a0a;
+      transform: translateY(-2px);
+    }
+    
+    /* Navbar */
+    .navbar {
+      background-color: rgba(10, 10, 10, 0.96) !important;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 160, 61, 0.3);
+      padding: 1rem 0;
+    }
+    .navbar-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--am-gold) !important;
+    }
+    .nav-link {
+      color: #ddd !important;
+      font-weight: 500;
+      margin: 0 8px;
+      transition: 0.3s;
+      position: relative;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--am-gold) !important; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--am-gold);
+      transition: width 0.3s;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    
+    /* Hero Shop Section */
+    .shop-hero {
+      background: linear-gradient(135deg, #000000 30%, #1a1208 100%);
+      padding: 160px 0 80px;
+      position: relative;
+    }
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .gold-badge {
+      background: rgba(201, 160, 61, 0.15);
+      color: var(--am-gold);
+      padding: 6px 16px;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+    
+    /* Section Headers */
+    .section-header h2 {
+      font-size: 2.8rem;
+      font-weight: 600;
+    }
+    .gold-line {
+      width: 80px;
+      height: 3px;
+      background: var(--am-gold);
+      margin: 15px auto 5px;
+    }
+    
+    /* Premium Product Card */
+    .product-card {
+      background: var(--am-card-bg);
+      border: 1px solid rgba(201, 160, 61, 0.15);
+      transition: all 0.4s;
+      overflow: hidden;
+      height: 100%;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(201, 160, 61, 0.5);
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.5);
+    }
+    .product-img-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img-wrapper img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+    .product-card:hover img {
+      transform: scale(1.03);
+    }
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--am-gold);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .product-category {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--am-gold);
+    }
+    .product-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0.5rem 0;
+    }
+    .product-price {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--am-gold);
+    }
+    .product-price small {
+      font-size: 0.8rem;
+      color: #888;
+    }
+    
+    /* Cart Sidebar Preview (static but stylish) */
+    .cart-preview {
+      background: #0c0c0c;
+      border-left: 1px solid rgba(201,160,61,0.2);
+      padding: 1.5rem;
+    }
+    
+    /* Category Filters */
+    .filter-btn {
+      background: transparent;
+      border: 1px solid rgba(201,160,61,0.3);
+      color: #ccc;
+      padding: 8px 20px;
+      margin: 0 5px 10px;
+      transition: 0.3s;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--am-gold);
+      color: #0a0a0a;
+      border-color: var(--am-gold);
+    }
+    
+    /* Bespoke Section */
+    .bespoke-section {
+      background: #080808;
+      padding: 4rem 0;
+      border-top: 1px solid #2a241a;
+      border-bottom: 1px solid #2a241a;
+    }
+    .bespoke-card {
+      background: #111;
+      padding: 2rem;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .bespoke-card:hover {
+      background: #1a1a1a;
+    }
+    
+    /* Footer */
+    footer {
+      background: #030303;
+      border-top: 1px solid #2a241a;
+      padding: 50px 0 30px;
+    }
+    footer a {
+      color: #b9b9b9;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    footer a:hover { color: var(--am-gold); }
+    .social-icons a {
+      font-size: 1.4rem;
+      margin-right: 20px;
+      color: var(--am-gold);
+    }
+    
+    @media (max-width: 992px) {
+      .hero-title { font-size: 3rem; }
+      .section-header h2 { font-size: 2rem; }
+      .shop-hero { padding: 130px 0 60px; }
+    }
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.2rem; }
+      .product-img-wrapper img { height: 220px; }
+    }
+    hr.gold-hr { border-color: rgba(201,160,61,0.2); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <img src="logo/Aston Martin Logo.png" alt="Aston Martin Logo" style="max-width: 100%; height: auto; width: 130px; display: block; margin: 0 auto;">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" href="discover.html">DISCOVER</a></li>
+        <li class="nav-item"><a class="nav-link active" href="shop.html">SHOP</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">EVENTS</a></li>
+        <li class="nav-item"><a class="nav-link" href="feedback.html">FEEDBACK</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Shop Hero -->
+  <section class="shop-hero">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 text-center mx-auto">
+          <span class="gold-badge"><i class="fas fa-shopping-bag me-2"></i> THE OFFICIAL BOUTIQUE</span>
+          <h1 class="hero-title text-white">The <span class="gold">Art of Living</span><br>Aston Martin</h1>
+          <p class="lead mt-3">Curated luxury for the discerning. From precision-engineered timepieces to authentic racing memorabilia — each piece embodies our heritage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Filters (Interactive UI) -->
+  <div class="container mt-4 pt-2">
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <button class="filter-btn active" data-filter="all">ALL COLLECTIONS</button>
+      <button class="filter-btn" data-filter="apparel">APPAREL</button>
+      <button class="filter-btn" data-filter="accessories">ACCESSORIES</button>
+      <button class="filter-btn" data-filter="collectibles">COLLECTIBLES</button>
+      <button class="filter-btn" data-filter="driving">DRIVING GEAR</button>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="container py-5">
+    <div class="section-header text-center">
+      <h2>Curated <span class="gold">Collections</span></h2>
+      <div class="gold-line"></div>
+      <p class="text-secondary mt-2">Each item tells a story of craftsmanship and passion</p>
+    </div>
+    
+    <div class="row g-4" id="productsGrid">
+      <!-- Product 1 - Apparel -->
+      <div class="col-md-6 col-lg-3 product-item" data-category="apparel">
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="img/AMC-F1-Official-Team-Gilet.jpg" alt="Aston Martin Racing Jacket">
+            <div class="product-badge">LIMITED</div>
+          </div>
+          <div class="p-4">
+            <div class="product-category"><i class="fas fa-tshirt"></i> APPAREL</div>
+            <h3 class="product-title">AMR Pro Racing Jacket</h3>
+            <p class="small text-secondary">Carbon fiber weave details, embroidered wing logo. Windproof technical fabric.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="product-price">£495 <small>GBP</small></span>
+              <button class="btn-outline-gold" style="padding: 5px 15px;">ADD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 2 - Accessories -->
+      <div class="col-md-6 col-lg-3 product-item" data-category="accessories">
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="img/photo-1628608569034-e214532ddfde.avif" alt="Aston Martin Chronograph Watch">
+          </div>
+          <div class="p-4">
+            <div class="product-category"><i class="fas fa-clock"></i> TIMEPIECES</div>
+            <h3 class="product-title">Vantage Chronograph</h3>
+            <p class="small text-secondary">Swiss automatic movement, sapphire glass, inspired by DB12 instrumentation.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="product-price">£2,850 <small>GBP</small></span>
+              <button class="btn-outline-gold" style="padding: 5px 15px;">ADD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 3 - Collectibles -->
+      <div class="col-md-6 col-lg-3 product-item" data-category="collectibles">
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="img/Anthony-Holt-Aston-Martin-Keyring.jpg" alt="1:8 Scale Model DB5">
+            <div class="product-badge">BESPOKE</div>
+          </div>
+          <div class="p-4">
+            <div class="product-category"><i class="fas fa-car"></i> COLLECTIBLES</div>
+            <h3 class="product-title">1:8 DB5 Goldfinger Edition</h3>
+            <p class="small text-secondary">Hand-polished die-cast, opening doors, authentic interior stitching.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="product-price">£1,295 <small>GBP</small></span>
+              <button class="btn-outline-gold" style="padding: 5px 15px;">ADD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 4 - Driving Gear -->
+      <div class="col-md-6 col-lg-3 product-item" data-category="driving">
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="img/Luggage Tile new.webp" alt="Driving Gloves">
+          </div>
+          <div class="p-4">
+            <div class="product-category"><i class="fas fa-hand-peace"></i> DRIVING GEAR</div>
+            <h3 class="product-title">Heritage Luggage bags</h3>
+            <p class="small text-secondary">Pecary leather, perforated knuckles, carbon-fiber knuckle protection.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="product-price">£245 <small>GBP</small></span>
+              <button class="btn-outline-gold" style="padding: 5px 15px;">ADD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 5 - Apparel -->
+      <div class="col-md-6 col-lg-3 product-item" data-category="apparel">
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="img/USWPSN_2019.jpg" alt="Polo Shirt">
+          </div>
+          <div class="p-4">
+            <div class="product-category"><i class="fas fa-tshirt"></i> APPAREL</div>
+            <h3 class="product-title">Wings Logo Polo</h3>
+            <p class="small text-secondary">Pima cotton, embroidered Aston Martin wings, tailored fit.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="product-price">£125 <small>GBP</small></span>
+              <button class="btn-outline-gold" style="padding: 5px 15px;">ADD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 6 - Accessories -->
+      <div class="col-md-6 col-lg-3 product-item" data-category="accessories">
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="img/istockphoto-511616867-612x612.webp" alt="Sunglasses">
+            <div class="product-badge">NEW</div>
+          </div>
+          <div class="p-4">
+            <div class="product-category"><i class="fas fa-glasses"></i> EYEWEAR</div>
+            <h3 class="product-title">Q Collection Sunglasses</h3>
+            <p class="small text-secondary">Titanium frame, polarized lenses, etched wing logo.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="product-price">£375 <small>GBP</small></span>
+              <button class="btn-outline-gold" style="padding: 5px 15px;">ADD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 7 - Collectibles -->
+      <div class="col-md-6 col-lg-3 product-item" data-category="collectibles">
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="img/Ski Tile.webp" alt="Vantage Art Print">
+          </div>
+          <div class="p-4">
+            <div class="product-category"><i class="fas fa-palette"></i> ART & PRINTS</div>
+            <h3 class="product-title">Vantage Limited Lithograph</h3>
+            <p class="small text-secondary">Signed by designers, museum-grade paper, edition of 100.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="product-price">£550 <small>GBP</small></span>
+              <button class="btn-outline-gold" style="padding: 5px 15px;">ADD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 8 - Driving Gear -->
+      <div class="col-md-6 col-lg-3 product-item" data-category="driving">
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="img/Amr-Race-Helmet-Arai-GP-6-PED.jpg" alt="Helmet">
+          </div>
+          <div class="p-4">
+            <div class="product-category"><i class="fas fa-motorcycle"></i> RACING</div>
+            <h3 class="product-title">AMR Carbon Helmet</h3>
+            <p class="small text-secondary">FIA-approved, carbon-Kevlar shell, integrated audio comms.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="product-price">£2,195 <small>GBP</small></span>
+              <button class="btn-outline-gold" style="padding: 5px 15px;">ADD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- View More Button -->
+    <div class="text-center mt-5">
+      <a href="#" class="btn-gold">VIEW FULL COLLECTION <i class="fas fa-arrow-right ms-2"></i></a>
+    </div>
+  </div>
+
+  <!-- Bespoke / Customization Section - New Premium Concept -->
+  <section class="bespoke-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <span class="gold-badge"><i class="fas fa-pen-fancy me-2"></i> Q BY ASTON MARTIN</span>
+          <h2 class="display-5 fw-bold">Your Vision.<br><span class="gold">Our Craftsmanship.</span></h2>
+          <p class="mt-3">Step into the world of bespoke personalization. From unique leather hide selections to custom paint finishes and monogrammed embroidery, Q by Aston Martin transforms your vehicle and merchandise into an indivisible expression of you.</p>
+          <div class="mt-4">
+            <a href="contact.html" class="btn-gold">START YOUR BESPOKE JOURNEY</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="bespoke-card">
+            <i class="fas fa-gem fa-3x gold mb-3"></i>
+            <h4 class="gold">Tailored to Perfection</h4>
+            <p>Work directly with our designers to create exclusive accessories, driving wear, or even a one-off commissioned artwork.</p>
+            <ul class="list-unstyled mt-3">
+              <li><i class="fas fa-check-circle gold me-2"></i> Personalized embossing</li>
+              <li><i class="fas fa-check-circle gold me-2"></i> Bespoke watch straps</li>
+              <li><i class="fas fa-check-circle gold me-2"></i> Commemorative plaques</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Delivery & Service -->
+  <div class="container py-5 text-center">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <i class="fas fa-gift fa-2x gold mb-3"></i>
+        <h4 class="gold">Complimentary Gift Wrapping</h4>
+        <p class="small">Presented in luxury Aston Martin signature packaging.</p>
+      </div>
+      <div class="col-md-4">
+        <i class="fas fa-truck-fast fa-2x gold mb-3"></i>
+        <h4 class="gold">Worldwide Concierge Delivery</h4>
+        <p class="small">Complimentary express shipping on orders above £500.</p>
+      </div>
+      <div class="col-md-4">
+        <i class="fas fa-shield-alt fa-2x gold mb-3"></i>
+        <h4 class="gold">Lifetime Warranty</h4>
+        <p class="small">On selected accessories and timepieces.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <h5 class="gold mb-3">ASTON MARTIN BOUTIQUE</h5>
+        <p class="small">Official luxury merchandise. Every purchase supports the preservation of British automotive heritage.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="col-md-2">
+        <h5>Explore</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="discover.html">Discover</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Help & Support</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Boutique Enquiries</h5>
+        <p><i class="fas fa-envelope gold me-2"></i> <a href="mailto:boutique@astonmartin.com">boutique@astonmartin.com</a></p>
+        <p><i class="fas fa-phone-alt gold me-2"></i> +44 (0)1908 610650</p>
+      </div>
+    </div>
+    <hr class="gold-hr mt-4">
+    <div class="text-center small text-secondary">
+      © 2026 Aston Martin Boutique. The Art of Luxury Living.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Interactive category filter for premium shop
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const productItems = document.querySelectorAll('.product-item');
+  
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Update active state
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      const filterValue = btn.getAttribute('data-filter');
+      
+      productItems.forEach(item => {
+        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+  
+  // Add to cart alert (demonstration of interactivity)
+  const addButtons = document.querySelectorAll('.btn-outline-gold');
+  addButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Item added to your collection. Complete your purchase at checkout.');
+    });
+  });
+  
+  // Active nav highlight
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.getAttribute('href') === 'shop.html') link.classList.add('active');
+  });
+</script>
+</body>
+</html>
